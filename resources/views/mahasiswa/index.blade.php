@@ -6,12 +6,55 @@
 
     <div class="d-flex align-items-center justify-content-between mb-3">
         <div>
-            <h2 style="font-size:17px;font-weight:600;color:#0f172a;margin-bottom:1px;">Data Mahasiswa</h2>
-            <p style="font-size:13px;color:#64748b;margin:0;">Kelola data mahasiswa yang terdaftar.</p>
+            <h2 style="font-size:17px;font-weight:600;color:var(--text-main);margin-bottom:2px;">
+                Data Mahasiswa
+            </h2>
+            <p style="font-size:13px;color:var(--text-muted);margin:0;">
+                Kelola data mahasiswa yang terdaftar.
+            </p>
         </div>
-        <a href="{{ route('mahasiswa.create') }}" class="btn btn-primary btn-sm d-flex align-items-center gap-1">
-            <i class="bi bi-plus-lg"></i> Tambah Mahasiswa
-        </a>
+
+        <div class="d-flex align-items-center gap-2">
+            <a href="{{ route('mahasiswa.create') }}" class="btn btn-primary btn-sm d-flex align-items-center gap-1 px-3">
+                <i class="bi bi-plus-lg"></i>
+                <span>Tambah Mahasiswa</span>
+            </a>
+
+            <div class="dropdown">
+                <button class="btn btn-light btn-sm border d-flex align-items-center gap-1 px-3 dropdown-toggle"
+                    type="button" data-bs-toggle="dropdown" aria-expanded="false"
+                    style="color:var(--text-muted);border-color:var(--border)!important;">
+                    <i class="bi bi-download"></i>
+                    <span>Export</span>
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm"
+                    style="border:1px solid var(--border);border-radius:var(--radius);font-size:13.5px;">
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="{{ route('mahasiswa.print') }}"
+                            target="_blank">
+                            <i class="bi bi-printer" style="color:var(--text-muted);"></i>
+                            <span>Print Data</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="{{ route('mahasiswa.excel') }}"
+                            target="_blank">
+                            <i class="bi bi-file-earmark-spreadsheet" style="color:#16a34a;"></i>
+                            <span>Export Excel</span>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="{{ route('mahasiswa.csv') }}">
+                            <i class="bi bi-filetype-csv" style="color:#0891b2;"></i>
+                            <span>Export CSV</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
     </div>
 
     @if(session('success'))

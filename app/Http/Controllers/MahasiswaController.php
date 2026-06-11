@@ -99,4 +99,61 @@ class MahasiswaController extends Controller
 
         return redirect()->route('mahasiswa.index');
     }
+
+    // EXPORT csv
+    // EXPORT CSV
+    public function exportCsv()
+    {
+        $fileName = 'mahasiswa.csv';
+
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="' . $fileName . '"',
+        ];
+
+        $callback = function () {
+            $file = fopen('php://output', 'w');
+
+            // BOM UTF-8 supaya Excel bisa baca karakter Indonesia
+            fprintf($file, chr(0xEF) . chr(0xBB) . chr(0xBF));
+
+            // Header kolom
+            fputcsv($file, ['ID', 'NIM', 'Nama', 'Email', 'Jurusan']);
+
+            $mahasiswa = Mahasiswa::with('jurusan')->get();
+
+            foreach ($mahasiswa as $mhs) {
+                fputcsv($file, [
+                    $mhs->id_mahasiswa,
+                    $mhs->nim,
+                    $mhs->nama,
+                    $mhs->email,
+                    $mhs->jurusan->nama_jurusan ?? '-',
+                ]);
+            }
+
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
+    }
+
+    // Print PDF
+    public function print()
+    {
+        $mahasiswa = Mahasiswa::with('jurusan')->get();
+
+        return view('mahasiswa.print', compact('mahasiswa'));
+    }
+
+    // Print Excel
+    public function printExcel()
+    {
+        $mahasiswa = Mahasiswa::with('jurusan')->get();
+
+        return response()
+            ->view('mahasiswa.excel', compact('mahasiswa'))
+            ->header('Content-Type', 'application/vnd.ms-excel')
+            ->header('Content-Disposition', 'attachment; filename="mahasiswa.xls"');
+    }
 }

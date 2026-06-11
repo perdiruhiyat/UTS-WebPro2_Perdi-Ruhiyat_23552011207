@@ -25,7 +25,21 @@ Route::post('/logout', [AuthController::class, 'logout']);
 
 //untuk protect
 Route::middleware('auth')->group(function () {
+    // Jurusan
     Route::resource('jurusan', JurusanController::class);
+
+    // Mahasiswa
+    Route::get('/mahasiswa/print', [MahasiswaController::class, 'print'])
+        ->name('mahasiswa.print');
+
+    Route::get('/mahasiswa/excel', [MahasiswaController::class, 'printExcel'])
+        ->name('mahasiswa.excel');
+
+    Route::get('/mahasiswa/csv', [MahasiswaController::class, 'exportCsv'])
+        ->name('mahasiswa.csv');
+
     Route::resource('mahasiswa', MahasiswaController::class);
+
+    // Matakuliah
     Route::resource('matakuliah', MatakuliahController::class);
 });
